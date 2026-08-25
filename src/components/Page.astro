@@ -1,0 +1,89 @@
+---
+import { ConceptBanner } from './ConceptBanner';
+import { SmoothScroll } from './SmoothScroll';
+import { CustomCursor } from './CustomCursor';
+import { Navbar } from './Navbar';
+import { Hero } from './Hero';
+import { Manifesto } from './Manifesto';
+import { Services } from './Services';
+import { Process } from './Process';
+import { Ambience } from './Ambience';
+import { Differentials } from './Differentials';
+import { Testimonials } from './Testimonials';
+import { FAQ } from './FAQ';
+import { Contact } from './Contact';
+import { CTAFinal } from './CTAFinal';
+import { Footer } from './Footer';
+---
+
+<SmoothScroll client:load />
+<CustomCursor client:load />
+<Navbar client:load />
+
+<main id="conteudo">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Process client:visible />
+  <Ambience client:visible />
+  <Differentials client:visible />
+  <Testimonials client:visible />
+  <FAQ client:visible />
+  <Contact client:visible />
+  <CTAFinal client:visible />
+</main>
+
+<ConceptBanner client:load />
+<Footer client:visible />
+
+<style is:global>
+  :root {
+    --color-canvas: #F4F2EC;
+    --color-surface: #FCFAF6;
+    --color-surface-elevated: #FFFFFF;
+    --color-text: #1E2624;
+    --color-text-muted: #6F6660;
+    --color-border: #DCD5CA;
+    --color-accent: #2E4E4A;
+    --color-accent-contrast: #FFFFFF;
+    --color-warm: #A86A4B;
+    --color-warm-contrast: #FFFFFF;
+    --color-sage: #8DA399;
+    --color-ochre: #C6A87C;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-canvas);
+    scroll-behavior: auto;
+  }
+
+  body {
+    padding-top: 0 !important;
+    overflow-x: hidden;
+    background-color: var(--color-canvas);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  a, button {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+</style>
